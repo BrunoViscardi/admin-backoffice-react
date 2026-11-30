@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/components/layout/AppLayout";
-import { UsersList } from "@/pages/Users/UsersList";
+import UsersList from "@/pages/Users/UsersList";
 
 export const router = createBrowserRouter([
   {

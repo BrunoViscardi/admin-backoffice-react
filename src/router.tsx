@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/components/layout/AppLayout";
+import { UsersList } from "@/pages/Users/UsersList";
 
 export const router = createBrowserRouter([
   {
@@ -11,7 +12,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/users",
-        element: <h1>Usuários</h1>,
+        element: <UsersList />,
       },
       {
         path: "/orders",

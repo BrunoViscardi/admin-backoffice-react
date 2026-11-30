@@ -1,12 +1,16 @@
-import { Header } from './Header';
-import { Sidebar } from './Sidebar';
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "./Sidebar";
+import { Outlet } from "react-router-dom";
 
-export function AppLayout({ children }: { children: React.ReactNode }) {
+export default function Layout() {
   return (
-    <div>
-      <Header />
-      <Sidebar />
-      <main>{children}</main>
-    </div>
+    <SidebarProvider>
+      <AppSidebar />
+      <main>
+        <SidebarTrigger />
+
+        <Outlet />
+      </main>
+    </SidebarProvider>
   );
 }

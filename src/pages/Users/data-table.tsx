@@ -6,6 +6,7 @@ import {
   type ColumnDef,
   type RowData,
   type SortingState,
+  type ColumnFiltersState,
 } from "@tanstack/react-table";
 
 import {
@@ -19,6 +20,7 @@ import {
 
 import { features, type DataTableFeatures } from "./data-table-features";
 import { DataTablePagination } from "./DataTablePagination";
+import { Input } from "@/components/ui/input";
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
@@ -30,18 +32,33 @@ export function DataTable<TData extends RowData>({
   data,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    [],
+  );
   const table = useTable({
     features,
     data,
     columns,
     onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
     state: {
       sorting,
+      columnFilters,
     },
   });
 
   return (
     <div>
+      <div className="flex items-center py-4">
+        <Input
+          placeholder="Nome do usuário..."
+          value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
+          onChange={(event) =>
+            table.getColumn("name")?.setFilterValue(event.target.value)
+          }
+          className="max-w-sm"
+        />
+      </div>
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>

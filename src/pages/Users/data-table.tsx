@@ -10,6 +10,11 @@ import {
 } from "@tanstack/react-table";
 
 import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
+
+import {
   Table,
   TableBody,
   TableCell,
@@ -17,16 +22,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 import { features, type DataTableFeatures } from "./data-table-features";
 import { DataTablePagination } from "./DataTablePagination";
@@ -70,77 +65,27 @@ export function DataTable<TData extends RowData>({
         />
       </div>
       <div className="flex items-center py-4">
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>
-            Tipo
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuGroup>
-              <DropdownMenuItem
-                onClick={() => table.getColumn("role")?.setFilterValue("admin")}
-              >
-                Administrador
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  table.getColumn("role")?.setFilterValue("seller")
-                }
-              >
-                Vendedor
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => table.getColumn("role")?.setFilterValue("user")}
-              >
-                Usuário
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem
-                onClick={() =>
-                  table.getColumn("role")?.setFilterValue(undefined)
-                }
-              >
-                Todos
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <NativeSelect
+          onChange={(event) =>
+            table.getColumn("status")?.setFilterValue(event.target.value)
+          }
+        >
+          <NativeSelectOption value="">Status</NativeSelectOption>
+          <NativeSelectOption value="active">Ativo</NativeSelectOption>
+          <NativeSelectOption value="inactive">Inativo</NativeSelectOption>
+        </NativeSelect>
       </div>
       <div className="flex items-center py-4">
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>
-            Status
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuGroup>
-              <DropdownMenuItem
-                onClick={() =>
-                  table.getColumn("status")?.setFilterValue("active")
-                }
-              >
-                Ativo
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() =>
-                  table.getColumn("status")?.setFilterValue("inactive")
-                }
-              >
-                Inativo
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem
-                onClick={() =>
-                  table.getColumn("status")?.setFilterValue(undefined)
-                }
-              >
-                Todos
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <NativeSelect
+          onChange={(event) =>
+            table.getColumn("role")?.setFilterValue(event.target.value)
+          }
+        >
+          <NativeSelectOption value="">Tipo</NativeSelectOption>
+          <NativeSelectOption value="admin">Administrador</NativeSelectOption>
+          <NativeSelectOption value="user">Usuário</NativeSelectOption>
+          <NativeSelectOption value="seller">Vendedor</NativeSelectOption>
+        </NativeSelect>
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table>

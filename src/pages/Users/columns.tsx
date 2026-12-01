@@ -33,6 +33,7 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("role", {
     header: "Tipo",
+    filterFn: "equals",
   }),
   columnHelper.accessor("country", {
     header: "País",

@@ -72,6 +72,44 @@ export function DataTable<TData extends RowData>({
       <div className="flex items-center py-4">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline" />}>
+            Tipo
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                onClick={() => table.getColumn("role")?.setFilterValue("admin")}
+              >
+                Administrador
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() =>
+                  table.getColumn("role")?.setFilterValue("seller")
+                }
+              >
+                Vendedor
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => table.getColumn("role")?.setFilterValue("user")}
+              >
+                Usuário
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                onClick={() =>
+                  table.getColumn("role")?.setFilterValue(undefined)
+                }
+              >
+                Todos
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <div className="flex items-center py-4">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
             Status
           </DropdownMenuTrigger>
           <DropdownMenuContent>

@@ -53,8 +53,8 @@ export function DataTable<TData extends RowData>({
   });
 
   return (
-    <div>
-      <div className="flex items-center py-4">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center">
+      <div className="flex w-full flex-row justify-between items-center py-4">
         <Input
           placeholder="Nome do usuário..."
           value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
@@ -63,34 +63,42 @@ export function DataTable<TData extends RowData>({
           }
           className="max-w-sm"
         />
-      </div>
-      <div className="flex items-center py-4">
-        <NativeSelect
-          onChange={(event) =>
-            table.getColumn("status")?.setFilterValue(event.target.value)
-          }
-        >
-          <NativeSelectOption value="">Status</NativeSelectOption>
-          <NativeSelectOption value="active">Ativo</NativeSelectOption>
-          <NativeSelectOption value="inactive">Inativo</NativeSelectOption>
-        </NativeSelect>
-      </div>
-      <div className="flex items-center py-4">
-        <NativeSelect
-          onChange={(event) =>
-            table.getColumn("role")?.setFilterValue(event.target.value)
-          }
-        >
-          <NativeSelectOption value="">Tipo</NativeSelectOption>
-          <NativeSelectOption value="admin">Administrador</NativeSelectOption>
-          <NativeSelectOption value="user">Usuário</NativeSelectOption>
-          <NativeSelectOption value="seller">Vendedor</NativeSelectOption>
-        </NativeSelect>
+
+        <div className="flex flex-row gap-4">
+          <div className="flex items-center">
+            <NativeSelect
+              className="w-36"
+              onChange={(event) =>
+                table.getColumn("status")?.setFilterValue(event.target.value)
+              }
+            >
+              <NativeSelectOption value="">Status</NativeSelectOption>
+              <NativeSelectOption value="active">Ativo</NativeSelectOption>
+              <NativeSelectOption value="inactive">Inativo</NativeSelectOption>
+            </NativeSelect>
+          </div>
+          <div className="flex items-center">
+            <NativeSelect
+              className="w-36"
+              onChange={(event) =>
+                table.getColumn("role")?.setFilterValue(event.target.value)
+              }
+            >
+              <NativeSelectOption value="">Tipo</NativeSelectOption>
+              <NativeSelectOption value="admin">
+                Administrador
+              </NativeSelectOption>
+              <NativeSelectOption value="user">Usuário</NativeSelectOption>
+              <NativeSelectOption value="seller">Vendedor</NativeSelectOption>
+            </NativeSelect>
+          </div>
+        </div>
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table
           style={{
-            width: table.getTotalSize(),
+            width: "100%",
+            minWidth: table.getTotalSize(),
             tableLayout: "fixed",
           }}
         >

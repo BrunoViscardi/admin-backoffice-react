@@ -6,10 +6,11 @@ export default function Layout() {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <main>
+      <main className="min-w-0 flex-1">
         <SidebarTrigger />
-
-        <Outlet />
+        <div className="mx-auto w-full max-w-7xl px-4">
+          <Outlet />
+        </div>
       </main>
     </SidebarProvider>
   );

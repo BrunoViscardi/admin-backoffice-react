@@ -16,7 +16,7 @@ const columnHelper = createColumnHelper<DataTableFeatures, User>();
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {
-    size: 220,
+    minSize: 220,
     header: ({ column }) => {
       return (
         <Button
@@ -31,20 +31,20 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("email", {
     header: "Email",
-    size: 300,
+    minSize: 400,
   }),
   columnHelper.accessor("role", {
     header: "Tipo",
-    size: 140,
+    minSize: 140,
     filterFn: "equals",
   }),
   columnHelper.accessor("country", {
     header: "País",
-    size: 140,
+    minSize: 140,
   }),
   columnHelper.accessor("status", {
     header: "Status",
-    size: 130,
+    minSize: 130,
     filterFn: "equals",
   }),
 ]);

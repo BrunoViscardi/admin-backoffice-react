@@ -18,6 +18,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
 import { features, type DataTableFeatures } from "./data-table-features";
 import { DataTablePagination } from "./DataTablePagination";
 import { Input } from "@/components/ui/input";
@@ -58,6 +68,41 @@ export function DataTable<TData extends RowData>({
           }
           className="max-w-sm"
         />
+      </div>
+      <div className="flex items-center py-4">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            Status
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                onClick={() =>
+                  table.getColumn("status")?.setFilterValue("active")
+                }
+              >
+                Ativo
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() =>
+                  table.getColumn("status")?.setFilterValue("inactive")
+                }
+              >
+                Inativo
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                onClick={() =>
+                  table.getColumn("status")?.setFilterValue(undefined)
+                }
+              >
+                Todos
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <div className="overflow-hidden rounded-md border">
         <Table>

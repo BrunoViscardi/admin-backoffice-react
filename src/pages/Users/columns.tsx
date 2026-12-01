@@ -39,5 +39,6 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor("status", {
     header: "Status",
+    filterFn: "equals",
   }),
 ]);

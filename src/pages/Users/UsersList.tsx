@@ -9,7 +9,13 @@ export default function UsersList() {
   if (error) return <p>{error}</p>;
 
   return (
-    <div className="container mx-auto py-10">
+    <div>
+      <h1 className="text-2xl font-bold tracking-tight pt-8">
+        Usuários Cadastrados
+      </h1>
+      <h2 className="text-lg text-muted-foreground">
+        Lista de usuários cadastrados no sistema.
+      </h2>
       <DataTable columns={columns} data={users} />
     </div>
   );

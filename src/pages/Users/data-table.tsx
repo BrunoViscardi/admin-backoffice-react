@@ -53,7 +53,7 @@ export function DataTable<TData extends RowData>({
   });
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center">
+    <div className="min-h-screen w-full flex flex-col items-center pt-4">
       <div className="flex w-full flex-row justify-between items-center py-4">
         <Input
           placeholder="Nome do usuário..."

@@ -12,6 +12,8 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
+  FieldLegend,
+  FieldSet,
 } from "@/components/ui/field";
 
 import {
@@ -25,6 +27,7 @@ import {
 } from "@/components/ui/sheet";
 
 import { Switch } from "@/components/ui/switch";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const formSchema = z.object({
   name: z
@@ -35,12 +38,19 @@ const formSchema = z.object({
       /^[\p{L}][\p{L}' -]*$/u,
       "O nome deve conter apenas letras, espaços, apóstrofos ou hífens.",
     ),
+  role: z.enum(["admin", "seller", "user"]),
   email: z.email("Insira um email válido."),
   country: z.string(),
   status: z.enum(["active", "inactive"]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
+
+const roleLabels: Record<User["role"], string> = {
+  admin: "Administrador",
+  seller: "Vendedor",
+  user: "Usuário",
+};
 
 interface UserDetailsProps {
   user: User;
@@ -64,17 +74,39 @@ export default function UserDetails({
       email: user.email,
       status: user.status,
       country: user.country,
+      role: user.role,
     },
   });
 
-  function onSubmit(data: FormValues) {
+  function saveUser(data: FormValues) {
     editUser(user.id, "name", data.name);
     editUser(user.id, "email", data.email);
     editUser(user.id, "status", data.status);
     editUser(user.id, "country", data.country);
+    editUser(user.id, "role", data.role);
     form.reset(data);
     toast.success("Informações do usuário atualizadas.");
     onOpenChange(false);
+  }
+
+  function onSubmit(data: FormValues) {
+    if (data.role !== user.role) {
+      toast("Confirmar alteração do tipo de usuário?", {
+        description: `Alterar de ${roleLabels[user.role]} para ${roleLabels[data.role]}?`,
+        duration: Infinity,
+        action: {
+          label: "Confirmar",
+          onClick: () => saveUser(data),
+        },
+        cancel: {
+          label: "Cancelar",
+          onClick: () => form.setValue("role", user.role),
+        },
+      });
+      return;
+    }
+
+    saveUser(data);
   }
 
   return (
@@ -87,6 +119,7 @@ export default function UserDetails({
 
         <form
           onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
           className="flex flex-col justify-between h-full gap-6 px-4"
         >
           <FieldGroup>
@@ -124,6 +157,39 @@ export default function UserDetails({
                     <FieldError errors={[fieldState.error]} />
                   )}
                 </Field>
+              )}
+            />
+
+            <Controller
+              name="role"
+              control={form.control}
+              render={({ field }) => (
+                <FieldSet className="w-full max-w-xs">
+                  <FieldLegend variant="label">Tipo</FieldLegend>
+                  <RadioGroup
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
+                    <Field orientation="horizontal">
+                      <RadioGroupItem value="admin" id="admin" />
+                      <FieldLabel htmlFor="admin" className="font-normal">
+                        Administrador
+                      </FieldLabel>
+                    </Field>
+                    <Field orientation="horizontal">
+                      <RadioGroupItem value="seller" id="seller" />
+                      <FieldLabel htmlFor="seller" className="font-normal">
+                        Vendedor
+                      </FieldLabel>
+                    </Field>
+                    <Field orientation="horizontal">
+                      <RadioGroupItem value="user" id="user" />
+                      <FieldLabel htmlFor="user" className="font-normal">
+                        Usuário
+                      </FieldLabel>
+                    </Field>
+                  </RadioGroup>
+                </FieldSet>
               )}
             />
 

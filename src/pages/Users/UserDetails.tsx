@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
+import * as z from "zod";
 import type { User } from "@/types/user";
 import { useData } from "@/hooks/useData";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 
 import {
   Sheet,
@@ -15,6 +23,20 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+
+const formSchema = z.object({
+  name: z
+    .string()
+    .min(5, "O nome deve ter pelo menos 5 caracteres.")
+    .max(32, "O nome deve ter no máximo 32 caracteres.")
+    .regex(
+      /^[\p{L}][\p{L}' -]*$/u,
+      "O nome deve conter apenas letras, espaços, apóstrofos ou hífens.",
+    ),
+  email: z.email("Insira um email válido."),
+});
+
+type FormValues = z.infer<typeof formSchema>;
 
 interface UserDetailsProps {
   user: User;
@@ -28,13 +50,21 @@ export default function UserDetails({
   onOpenChange,
 }: UserDetailsProps) {
   const { editUser } = useData();
+  const nameInputId = `user-${user.id}-name`;
+  const emailInputId = `user-${user.id}-email`;
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: user.name,
+      email: user.email,
+    },
+  });
 
-  const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email);
-
-  function handleSave() {
-    editUser(user.id, "name", name);
-    editUser(user.id, "email", email);
+  function onSubmit(data: FormValues) {
+    editUser(user.id, "name", data.name);
+    editUser(user.id, "email", data.email);
+    toast.success("Informações do usuário atualizadas.");
+    onOpenChange(false);
   }
 
   return (
@@ -45,31 +75,60 @@ export default function UserDetails({
           <SheetDescription>Altere as informações do usuário.</SheetDescription>
         </SheetHeader>
 
-        <div className="grid gap-6 px-4">
-          <div className="grid gap-3">
-            <Label htmlFor="name">Nome</Label>
-            <Input
-              id="name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col justify-between h-full gap-6 px-4"
+        >
+          <FieldGroup>
+            <Controller
+              name="name"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={nameInputId}>Nome</FieldLabel>
+                  <Input
+                    {...field}
+                    id={nameInputId}
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
             />
-          </div>
 
-          <div className="grid gap-3">
-            <Label htmlFor="email">E-mail</Label>
-            <Input
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+            <Controller
+              name="email"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={emailInputId}>E-mail</FieldLabel>
+                  <Input
+                    {...field}
+                    id={emailInputId}
+                    type="email"
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
             />
-          </div>
-        </div>
+          </FieldGroup>
 
-        <SheetFooter>
-          <Button onClick={handleSave}>Salvar alterações</Button>
-
-          <SheetClose render={<Button variant="outline">Fechar</Button>} />
-        </SheetFooter>
+          <SheetFooter>
+            <Button type="submit">Salvar alterações</Button>
+            <SheetClose
+              render={
+                <Button type="button" variant="outline">
+                  Fechar
+                </Button>
+              }
+            />
+          </SheetFooter>
+        </form>
       </SheetContent>
     </Sheet>
   );

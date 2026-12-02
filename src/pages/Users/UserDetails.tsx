@@ -24,6 +24,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
+import { Switch } from "@/components/ui/switch";
+
 const formSchema = z.object({
   name: z
     .string()
@@ -34,6 +36,7 @@ const formSchema = z.object({
       "O nome deve conter apenas letras, espaços, apóstrofos ou hífens.",
     ),
   email: z.email("Insira um email válido."),
+  status: z.enum(["active", "inactive"]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -57,12 +60,15 @@ export default function UserDetails({
     defaultValues: {
       name: user.name,
       email: user.email,
+      status: user.status,
     },
   });
 
   function onSubmit(data: FormValues) {
     editUser(user.id, "name", data.name);
     editUser(user.id, "email", data.email);
+    editUser(user.id, "status", data.status);
+    form.reset(data);
     toast.success("Informações do usuário atualizadas.");
     onOpenChange(false);
   }
@@ -116,10 +122,32 @@ export default function UserDetails({
                 </Field>
               )}
             />
+
+            <Controller
+              name="status"
+              control={form.control}
+              render={({ field }) => (
+                <Field orientation="horizontal" className="w-fit">
+                  <FieldLabel htmlFor="status">Status</FieldLabel>
+                  <Switch
+                    id="status"
+                    checked={field.value === "active"}
+                    onCheckedChange={(checked) =>
+                      field.onChange(checked ? "active" : "inactive")
+                    }
+                  />
+                  <span className="text-sm text-muted-foreground">
+                    {field.value === "active" ? "Ativo" : "Inativo"}
+                  </span>
+                </Field>
+              )}
+            />
           </FieldGroup>
 
           <SheetFooter>
-            <Button type="submit">Salvar alterações</Button>
+            <Button type="submit" disabled={!form.formState.isDirty}>
+              Salvar alterações
+            </Button>
             <SheetClose
               render={
                 <Button type="button" variant="outline">

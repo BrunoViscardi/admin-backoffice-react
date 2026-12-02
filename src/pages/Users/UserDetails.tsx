@@ -36,6 +36,7 @@ const formSchema = z.object({
       "O nome deve conter apenas letras, espaços, apóstrofos ou hífens.",
     ),
   email: z.email("Insira um email válido."),
+  country: z.string(),
   status: z.enum(["active", "inactive"]),
 });
 
@@ -55,12 +56,14 @@ export default function UserDetails({
   const { editUser } = useData();
   const nameInputId = `user-${user.id}-name`;
   const emailInputId = `user-${user.id}-email`;
+  const countryInputId = `user-${user.id}-country`;
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: user.name,
       email: user.email,
       status: user.status,
+      country: user.country,
     },
   });
 
@@ -68,6 +71,7 @@ export default function UserDetails({
     editUser(user.id, "name", data.name);
     editUser(user.id, "email", data.email);
     editUser(user.id, "status", data.status);
+    editUser(user.id, "country", data.country);
     form.reset(data);
     toast.success("Informações do usuário atualizadas.");
     onOpenChange(false);
@@ -114,6 +118,25 @@ export default function UserDetails({
                     {...field}
                     id={emailInputId}
                     type="email"
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="country"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={countryInputId}>País</FieldLabel>
+                  <Input
+                    {...field}
+                    id={countryInputId}
+                    disabled
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && (

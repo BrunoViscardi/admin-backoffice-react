@@ -26,8 +26,8 @@
   },
   {
     "id": 4,
-    "name": "Camila Rodrigues",
-    "email": "camila.rodrigues@email.com",
+    "name": "Priscila Zalewski Daroit",
+    "email": "priscila.zalewski@email.com",
     "role": "user",
     "country": "Brazil",
     "status": "active"
@@ -68,7 +68,7 @@
     "id": 9,
     "name": "Pedro Henrique",
     "email": "pedro.henrique@email.com",
-    "role": "selller",
+    "role": "seller",
     "country": "Portugal",
     "status": "inactive"
   },
@@ -79,6 +79,127 @@
     "role": "user",
     "country": "Brazil",
     "status": "active"
+  },  
+  {
+    "id": 11,
+    "name": "William Costa",
+    "email": "william.costa@email.com",
+    "role": "seller",
+    "country": "Brazil",
+    "status": "active"
+  },
+  {
+    "id": 12,
+    "name": "Helena Ferreira",
+    "email": "helena.ferreira@email.com",
+    "role": "user",
+    "country": "Portugal",
+    "status": "inactive"
+  },
+  {
+    "id": 13,
+    "name": "Camila Rodrigues",
+    "email": "camila.rodrigues@email.com",
+    "role": "user",
+    "country": "Brazil",
+    "status": "active"
+  },
+  {
+    "id": 14,
+    "name": "Davi Martins",
+    "email": "davi.martins@email.com",
+    "role": "admin",
+    "country": "United States",
+    "status": "active"
+  },
+  {
+    "id": 15,
+    "name": "Karla Santos",
+    "email": "karla.santos@email.com",
+    "role": "user",
+    "country": "Argentina",
+    "status": "inactive"
+  },
+  {
+    "id": 16,
+    "name": "Hugo Oliveira",
+    "email": "hugo.oliveira@email.com",
+    "role": "user",
+    "country": "Brazil",
+    "status": "active"
+  },
+  {
+    "id": 17,
+    "name": "Wesley Lima",
+    "email": "wesley.lima@email.com",
+    "role": "seller",
+    "country": "Chile",
+    "status": "active"
+  },
+  {
+    "id": 18,
+    "name": "Danilo Henrique",
+    "email": "danilo.henrique@email.com",
+    "role": "seller",
+    "country": "Portugal",
+    "status": "inactive"
+  },
+  {
+    "id": 19,
+    "name": "Beatriz Almeida",
+    "email": "beatriz.almeida@email.com",
+    "role": "user",
+    "country": "Brazil",
+    "status": "active"
+  },
+  {
+    "id": 20,
+    "name": "Thiago Carvalho",
+    "email": "thiago.carvalho@email.com",
+    "role": "user",
+    "country": "Mexico",
+    "status": "inactive"
+  },
+  {
+    "id": 21,
+    "name": "Juliana Mendes",
+    "email": "juliana.mendes@email.com",
+    "role": "seller",
+    "country": "Brazil",
+    "status": "active"
+  },
+  {
+    "id": 22,
+    "name": "Matheus Ribeiro",
+    "email": "matheus.ribeiro@email.com",
+    "role": "user",
+    "country": "Portugal",
+    "status": "active"
+  },
+  {
+    "id": 23,
+    "name": "Larissa Gomes",
+    "email": "larissa.gomes@email.com",
+    "role": "admin",
+    "country": "Brazil",
+    "status": "inactive"
+  },
+  {
+    "id": 24,
+    "name": "André Moreira",
+    "email": "andre.moreira@email.com",
+    "role": "user",
+    "country": "Uruguay",
+    "status": "active"
+  },
+  {
+    "id": 25,
+    "name": "Patrícia Nunes",
+    "email": "patricia.nunes@email.com",
+    "role": "seller",
+    "country": "Brazil",
+    "status": "inactive"
   }
+
 ]
 

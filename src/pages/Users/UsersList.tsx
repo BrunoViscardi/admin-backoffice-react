@@ -1,5 +1,5 @@
-import { columns } from "./columns";
-import { DataTable } from "./data-table";
+import { columns } from "./table/columns";
+import { DataTable } from "./table/data-table";
 import { useData } from "@/hooks/useData";
 
 export default function UsersList() {

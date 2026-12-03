@@ -7,7 +7,7 @@ import { type DataTableFeatures } from "./data-table-features";
 
 import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import UserActionsCell from "./UserActionsCell";
+import UserActionsCell from "../components/UserActionsCell";
 import { Badge } from "@/components/ui/badge";
 
 // This type is used to define the shape of our data.

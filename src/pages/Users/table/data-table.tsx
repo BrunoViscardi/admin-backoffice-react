@@ -87,8 +87,8 @@ export function DataTable<TData extends RowData>({
                 <SelectGroup>
                   <SelectLabel>Filtrar por Status</SelectLabel>
                   <SelectItem value="all">Todos</SelectItem>
-                  <SelectItem value="active">Ativo</SelectItem>
-                  <SelectItem value="inactive">Inativo</SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="inactive">Inactive</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -111,9 +111,9 @@ export function DataTable<TData extends RowData>({
                 <SelectGroup>
                   <SelectLabel>Filtrar por Tipo</SelectLabel>
                   <SelectItem value="all">Todos</SelectItem>
-                  <SelectItem value="admin">Administrador</SelectItem>
-                  <SelectItem value="user">Usuário</SelectItem>
-                  <SelectItem value="seller">Vendedor</SelectItem>
+                  <SelectItem value="admin">Admin</SelectItem>
+                  <SelectItem value="user">User</SelectItem>
+                  <SelectItem value="seller">Seller</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>

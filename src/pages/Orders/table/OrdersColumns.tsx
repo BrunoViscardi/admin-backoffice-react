@@ -28,15 +28,15 @@ const columnHelper = createColumnHelper<DataTableFeatures, OrderTableRow>();
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: "ID",
-    maxSize: 60,
+    minSize: 60,
   }),
   columnHelper.accessor("clientName", {
     header: "Cliente",
-    minSize: 180,
+    minSize: 400,
   }),
   columnHelper.accessor("status", {
     header: "Status",
-    maxSize: 90,
+    minSize: 90,
     filterFn: "equals",
     cell: ({ row }) => {
       const status = row.getValue("status");
@@ -91,7 +91,7 @@ export const columns = columnHelper.columns([
         </Button>
       );
     },
-    maxSize: 60,
+    minSize: 100,
     cell: ({ row }) => {
       const total = parseFloat(row.getValue("total"));
       const formatted = new Intl.NumberFormat("pt-BR", {
@@ -125,7 +125,7 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.display({
     id: "actions",
-    maxSize: 40,
+    size: 40,
     cell: ({ row }) => <OrdersActionsCell order={row.original} />,
   }),
 ]);

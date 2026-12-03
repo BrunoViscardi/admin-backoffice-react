@@ -61,7 +61,10 @@ export function DataTable<TData extends RowData>({
 
   return (
     <div className="w-full flex flex-col items-center py-4 ">
-      <div className="flex w-full flex-row justify-between items-center py-4">
+      <div
+        className="flex flex-row items-center justify-between py-4"
+        style={{ width: table.getTotalSize() }}
+      >
         <div className="flex flex-row gap-4">
           <div className="flex items-center">
             <Select
@@ -103,11 +106,13 @@ export function DataTable<TData extends RowData>({
           </div>
         </div>
       </div>
-      <div className="overflow-hidden rounded-md border">
+      <div
+        className="overflow-hidden rounded-md border"
+        style={{ width: table.getTotalSize() }}
+      >
         <Table
           style={{
-            width: "100%",
-            minWidth: table.getTotalSize(),
+            width: table.getTotalSize(),
             tableLayout: "fixed",
           }}
         >

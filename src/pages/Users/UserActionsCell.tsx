@@ -29,9 +29,9 @@ export default function UserActionsCell({ user }: { user: User }) {
 
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Editar</DropdownMenuLabel>
+            <DropdownMenuLabel>Alterar Status</DropdownMenuLabel>
 
-            <DropdownMenuItem>
+            <DropdownMenuItem closeOnClick={false}>
               <UserStatusAction user={user} />
             </DropdownMenuItem>
 

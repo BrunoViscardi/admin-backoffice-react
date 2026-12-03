@@ -10,11 +10,6 @@ import {
 } from "@tanstack/react-table";
 
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
-
-import {
   Table,
   TableBody,
   TableCell,
@@ -23,6 +18,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { features, type DataTableFeatures } from "./data-table-features";
 import { DataTablePagination } from "./DataTablePagination";
 import { Input } from "@/components/ui/input";
@@ -66,31 +70,53 @@ export function DataTable<TData extends RowData>({
 
         <div className="flex flex-row gap-4">
           <div className="flex items-center">
-            <NativeSelect
-              className="w-36"
-              onChange={(event) =>
-                table.getColumn("status")?.setFilterValue(event.target.value)
+            <Select
+              value={
+                (table.getColumn("status")?.getFilterValue() as string) || null
+              }
+              onValueChange={(value) =>
+                table
+                  .getColumn("status")
+                  ?.setFilterValue(value === "all" ? "" : (value ?? ""))
               }
             >
-              <NativeSelectOption value="">Status</NativeSelectOption>
-              <NativeSelectOption value="active">Ativo</NativeSelectOption>
-              <NativeSelectOption value="inactive">Inativo</NativeSelectOption>
-            </NativeSelect>
+              <SelectTrigger className="w-36">
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent side="bottom" alignItemWithTrigger={false}>
+                <SelectGroup>
+                  <SelectLabel>Filtrar por Status</SelectLabel>
+                  <SelectItem value="all">Todos</SelectItem>
+                  <SelectItem value="active">Ativo</SelectItem>
+                  <SelectItem value="inactive">Inativo</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
           </div>
           <div className="flex items-center">
-            <NativeSelect
-              className="w-36"
-              onChange={(event) =>
-                table.getColumn("role")?.setFilterValue(event.target.value)
+            <Select
+              value={
+                (table.getColumn("role")?.getFilterValue() as string) || null
+              }
+              onValueChange={(value) =>
+                table
+                  .getColumn("role")
+                  ?.setFilterValue(value === "all" ? "" : (value ?? ""))
               }
             >
-              <NativeSelectOption value="">Tipo</NativeSelectOption>
-              <NativeSelectOption value="admin">
-                Administrador
-              </NativeSelectOption>
-              <NativeSelectOption value="user">Usuário</NativeSelectOption>
-              <NativeSelectOption value="seller">Vendedor</NativeSelectOption>
-            </NativeSelect>
+              <SelectTrigger className="w-36">
+                <SelectValue placeholder="Tipo" />
+              </SelectTrigger>
+              <SelectContent side="bottom" alignItemWithTrigger={false}>
+                <SelectGroup>
+                  <SelectLabel>Filtrar por Tipo</SelectLabel>
+                  <SelectItem value="all">Todos</SelectItem>
+                  <SelectItem value="admin">Administrador</SelectItem>
+                  <SelectItem value="user">Usuário</SelectItem>
+                  <SelectItem value="seller">Vendedor</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MoreHorizontal } from "lucide-react";
+import { ArrowUpRightIcon, MoreHorizontal } from "lucide-react";
 import type { User } from "@/types/user";
 import { Button } from "@/components/ui/button";
 import UserDetails from "./UserDetails";
@@ -37,7 +37,7 @@ export default function UserActionsCell({ user }: { user: User }) {
 
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => setDetailsOpen(true)}>
-              Ver detalhes
+              Ver detalhes <ArrowUpRightIcon data-icon="inline-end" />
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

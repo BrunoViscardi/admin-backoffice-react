@@ -8,6 +8,7 @@ import { type DataTableFeatures } from "./data-table-features";
 import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import UserActionsCell from "./UserActionsCell";
+import { Badge } from "@/components/ui/badge";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -47,6 +48,15 @@ export const columns = columnHelper.columns([
     header: "Status",
     maxSize: 90,
     filterFn: "equals",
+    cell: ({ row }) => {
+      const status = row.getValue("status");
+
+      return status === "active" ? (
+        <Badge variant="outline">active</Badge>
+      ) : (
+        <Badge variant="secondary">inactive</Badge>
+      );
+    },
   }),
   columnHelper.display({
     id: "actions",

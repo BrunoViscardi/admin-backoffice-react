@@ -18,12 +18,21 @@ import { Badge } from "@/components/ui/badge";
 // You can use a Zod schema here if you want.
 
 // Use `accessor` for data columns and `display` for columns without one.
-const columnHelper = createColumnHelper<DataTableFeatures, Order>();
+type OrderTableRow = Order & {
+  clientName: string;
+  sellerName: string;
+};
+
+const columnHelper = createColumnHelper<DataTableFeatures, OrderTableRow>();
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: "ID",
     maxSize: 60,
+  }),
+  columnHelper.accessor("clientName", {
+    header: "Cliente",
+    minSize: 180,
   }),
   columnHelper.accessor("status", {
     header: "Status",

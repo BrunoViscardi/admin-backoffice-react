@@ -1,5 +1,5 @@
 import { columns } from "./table/columns";
-// import { DataTable } from "./table/data-table";
+import { DataTable } from "./table/data-table";
 import { useData } from "@/hooks/useData";
 
 export default function OrdersList() {
@@ -14,7 +14,7 @@ export default function OrdersList() {
       <h2 className="text-lg text-muted-foreground">
         Lista de pedidos cadastrados no sistema.
       </h2>
-      {/* <DataTable columns={columns} data={orders} /> */}
+      <DataTable columns={columns} data={orders} />
     </div>
   );
 }

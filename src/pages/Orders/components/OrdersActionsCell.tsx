@@ -8,7 +8,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
@@ -26,7 +25,6 @@ export default function OrdersActionsCell({ order }: { order: Order }) {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end">
-          <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setDetailsOpen(true)}>
             Ver detalhes <ArrowUpRightIcon data-icon="inline-end" />
           </DropdownMenuItem>

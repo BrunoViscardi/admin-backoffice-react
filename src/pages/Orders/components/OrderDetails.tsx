@@ -12,5 +12,5 @@ export default function OrderDetails({
   void order;
   void open;
   void onOpenChange;
-  return <div>OrderDetails</div>;
+  return <div></div>;
 }

@@ -3,7 +3,13 @@ import { type Order } from "@/types/order";
 
 import { type DataTableFeatures } from "@/pages/Users/table/data-table-features";
 
-import { ArrowUpDown } from "lucide-react";
+import {
+  ArrowUpDown,
+  CircleCheckBig,
+  CircleX,
+  Clock,
+  RefreshCw,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrdersActionsCell from "../components/OrdersActionsCell";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +23,7 @@ const columnHelper = createColumnHelper<DataTableFeatures, Order>();
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: "ID",
-    minSize: 60,
+    maxSize: 60,
   }),
   columnHelper.accessor("status", {
     header: "Status",
@@ -26,20 +32,87 @@ export const columns = columnHelper.columns([
     cell: ({ row }) => {
       const status = row.getValue("status");
 
-      return status === "active" ? (
-        <Badge variant="outline">active</Badge>
-      ) : (
-        <Badge variant="secondary">inactive</Badge>
-      );
+      switch (status) {
+        case "completed":
+          return (
+            <Badge variant="secondary">
+              {" "}
+              <CircleCheckBig /> Completed
+            </Badge>
+          );
+
+        case "processing":
+          return (
+            <Badge variant="secondary">
+              {" "}
+              <RefreshCw /> Processing
+            </Badge>
+          );
+
+        case "pending":
+          return (
+            <Badge variant="secondary">
+              {" "}
+              <Clock /> Pending
+            </Badge>
+          );
+
+        case "cancelled":
+          return (
+            <Badge variant="secondary">
+              {" "}
+              <CircleX /> Cancelled
+            </Badge>
+          );
+
+        default:
+          return <Badge variant="secondary">Unknown</Badge>;
+      }
     },
   }),
   columnHelper.accessor("total", {
-    header: "Valor Total",
-    minSize: 140,
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Valor Total
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
+    maxSize: 60,
+    cell: ({ row }) => {
+      const total = parseFloat(row.getValue("total"));
+      const formatted = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      }).format(total);
+
+      return <div className="text-left font-medium">{formatted}</div>;
+    },
   }),
   columnHelper.accessor("date", {
-    header: "Data",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Data
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
     minSize: 140,
+    cell: ({ row }) => {
+      const formattedDate = new Intl.DateTimeFormat("pt-BR").format(
+        new Date(row.original.date),
+      );
+
+      return <div className="text-left font-medium">{formattedDate}</div>;
+    },
   }),
   columnHelper.display({
     id: "actions",

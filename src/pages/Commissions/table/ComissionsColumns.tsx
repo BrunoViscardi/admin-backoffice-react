@@ -3,9 +3,19 @@ import { type Commission } from "@/types/commission";
 
 import { type DataTableFeatures } from "@/pages/Users/table/data-table-features";
 
-import { ArrowUpDown, CircleCheckBig, Clock } from "lucide-react";
+import {
+  ArrowUpDown,
+  ArrowUpRightIcon,
+  CircleCheckBig,
+  Clock,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -29,7 +39,7 @@ export const columns = columnHelper.columns([
     size: 40,
   }),
   columnHelper.accessor("sellerName", {
-    minSize: 220,
+    minSize: 400,
     header: ({ column }) => {
       return (
         <Button
@@ -45,6 +55,24 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("orderId", {
     header: "ID do Pedido",
     minSize: 60,
+    cell: ({ row }) => {
+      const orderId = row.getValue<number>("orderId");
+
+      return (
+        <HoverCard>
+          <HoverCardTrigger
+            delay={10}
+            closeDelay={100}
+            render={<Button variant="link">{orderId}</Button>}
+          />
+          <HoverCardContent side="bottom" align="start" className="w-full">
+            <Button variant="link">
+              Ver pedido {orderId} <ArrowUpRightIcon data-icon="inline-end" />
+            </Button>
+          </HoverCardContent>
+        </HoverCard>
+      );
+    },
   }),
   columnHelper.accessor("amount", {
     header: "Valor",

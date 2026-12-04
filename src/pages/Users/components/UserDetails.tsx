@@ -68,7 +68,7 @@ export default function UserDetails({
   const nameInputId = `user-${user.id}-name`;
   const emailInputId = `user-${user.id}-email`;
   const countryInputId = `user-${user.id}-country`;
-  const idInputId = `user-${user.id}-id`;
+  // const idInputId = `user-${user.id}-id`;
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -77,7 +77,7 @@ export default function UserDetails({
       status: user.status,
       country: user.country,
       role: user.role,
-      id: user.id,
+      // id: user.id,
     },
   });
 
@@ -87,7 +87,7 @@ export default function UserDetails({
     editUser(user.id, "status", data.status);
     editUser(user.id, "country", data.country);
     editUser(user.id, "role", data.role);
-    editUser(user.id, "id", data.id);
+    // editUser(user.id, "id", data.id);
     form.reset(data);
     toast.success("Informações do usuário atualizadas.");
     onOpenChange(false);
@@ -138,6 +138,9 @@ export default function UserDetails({
                     id={nameInputId}
                     aria-invalid={fieldState.invalid}
                   />
+                  <span className="text-sm text-muted-foreground text-right">
+                    ID: {user.id}
+                  </span>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
@@ -164,7 +167,7 @@ export default function UserDetails({
               )}
             />
 
-            <Controller
+            {/* <Controller
               name="id"
               control={form.control}
               render={({ field, fieldState }) => (
@@ -182,7 +185,7 @@ export default function UserDetails({
                   )}
                 </Field>
               )}
-            />
+            /> */}
 
             <Controller
               name="role"

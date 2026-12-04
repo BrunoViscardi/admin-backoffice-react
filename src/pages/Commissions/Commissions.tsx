@@ -1,5 +1,5 @@
 import { columns } from "./table/ComissionsColumns";
-//import { DataTable } from "./table/commissions-data-table";
+import { DataTable } from "./table/commissions-data-table";
 import { useData } from "@/hooks/useData";
 
 export default function CommissionsList() {
@@ -30,7 +30,7 @@ export default function CommissionsList() {
       <h2 className="text-lg text-muted-foreground">
         Lista de comissões dos vendedores.
       </h2>
-      {/* <DataTable columns={columns} data={commissionsWithNames} /> */}
+      <DataTable columns={columns} data={commissionsWithNames} />
     </div>
   );
 }

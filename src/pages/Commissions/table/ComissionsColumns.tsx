@@ -25,7 +25,8 @@ const columnHelper = createColumnHelper<
 export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: "ID",
-    minSize: 60,
+    minSize: 40,
+    size: 40,
   }),
   columnHelper.accessor("sellerName", {
     minSize: 220,
@@ -42,7 +43,7 @@ export const columns = columnHelper.columns([
     },
   }),
   columnHelper.accessor("orderId", {
-    header: "Pedido",
+    header: "ID do Pedido",
     minSize: 60,
   }),
   columnHelper.accessor("amount", {

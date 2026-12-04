@@ -41,6 +41,7 @@ const formSchema = z.object({
   role: z.enum(["admin", "seller", "user"]),
   email: z.email("Insira um email válido."),
   country: z.string(),
+  id: z.number().int(),
   status: z.enum(["active", "inactive"]),
 });
 
@@ -67,6 +68,7 @@ export default function UserDetails({
   const nameInputId = `user-${user.id}-name`;
   const emailInputId = `user-${user.id}-email`;
   const countryInputId = `user-${user.id}-country`;
+  const idInputId = `user-${user.id}-id`;
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -75,6 +77,7 @@ export default function UserDetails({
       status: user.status,
       country: user.country,
       role: user.role,
+      id: user.id,
     },
   });
 
@@ -84,6 +87,7 @@ export default function UserDetails({
     editUser(user.id, "status", data.status);
     editUser(user.id, "country", data.country);
     editUser(user.id, "role", data.role);
+    editUser(user.id, "id", data.id);
     form.reset(data);
     toast.success("Informações do usuário atualizadas.");
     onOpenChange(false);
@@ -152,6 +156,26 @@ export default function UserDetails({
                     id={emailInputId}
                     type="email"
                     aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="id"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor={idInputId}>ID</FieldLabel>
+                  <Input
+                    {...field}
+                    id={idInputId}
+                    disabled
+                    aria-invalid={fieldState.invalid}
+                    className="text-right"
                   />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />

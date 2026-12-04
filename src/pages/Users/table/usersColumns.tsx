@@ -17,6 +17,11 @@ import { Badge } from "@/components/ui/badge";
 const columnHelper = createColumnHelper<DataTableFeatures, User>();
 
 export const columns = columnHelper.columns([
+  columnHelper.accessor("id", {
+    header: "ID",
+    minSize: 40,
+    size: 40,
+  }),
   columnHelper.accessor("name", {
     minSize: 220,
     header: ({ column }) => {

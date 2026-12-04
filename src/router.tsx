@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import Layout from "@/components/layout/AppLayout";
 import UsersList from "@/pages/Users/UsersList";
 import OrdersList from "./pages/Orders/OrdersList";
+import Commissions from "./pages/Commissions/Commissions";
 
 export const router = createBrowserRouter([
   {
@@ -21,7 +22,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/commissions",
-        element: <h1>Comissões</h1>,
+        element: <Commissions />,
       },
     ],
   },

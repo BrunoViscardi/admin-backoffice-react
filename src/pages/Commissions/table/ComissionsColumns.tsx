@@ -1,0 +1,90 @@
+import { createColumnHelper } from "@tanstack/react-table";
+import { type Commission } from "@/types/commission";
+
+import { type DataTableFeatures } from "@/pages/Users/table/data-table-features";
+
+import { ArrowUpDown, CircleCheckBig, Clock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+// This type is used to define the shape of our data.
+// You can use a Zod schema here if you want.
+
+// Use `accessor` for data columns and `display` for columns without one.
+type CommissionTableRow = Commission & {
+  orderId: number;
+  sellerId: number | null;
+  sellerName: string;
+};
+
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  CommissionTableRow
+>();
+
+export const columns = columnHelper.columns([
+  columnHelper.accessor("id", {
+    header: "ID",
+    minSize: 60,
+  }),
+  columnHelper.accessor("sellerName", {
+    minSize: 220,
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Vendedor
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
+  }),
+  columnHelper.accessor("orderId", {
+    header: "Pedido",
+    minSize: 60,
+  }),
+  columnHelper.accessor("amount", {
+    header: "Valor",
+    minSize: 100,
+    cell: ({ row }) => {
+      const total = parseFloat(row.getValue("amount"));
+      const formatted = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      }).format(total);
+
+      return <div className="text-left font-medium">{formatted}</div>;
+    },
+  }),
+  columnHelper.accessor("status", {
+    header: "Status",
+    minSize: 90,
+    filterFn: "equals",
+    cell: ({ row }) => {
+      const status = row.getValue("status");
+
+      switch (status) {
+        case "paid":
+          return (
+            <Badge variant="secondary">
+              {" "}
+              <CircleCheckBig /> Paid
+            </Badge>
+          );
+
+        case "pending":
+          return (
+            <Badge variant="secondary">
+              {" "}
+              <Clock /> Pending
+            </Badge>
+          );
+
+        default:
+          return <Badge variant="secondary">Unknown</Badge>;
+      }
+    },
+  }),
+]);

@@ -29,6 +29,7 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("id", {
     header: "ID",
     minSize: 60,
+    size: 60,
   }),
   columnHelper.accessor("clientName", {
     header: "Cliente",

@@ -1,3 +1,10 @@
+import CardUsers from "./components/CardUsers";
+
 export default function Dashboard() {
-  return <h1>Dashboaaard</h1>;
+  return (
+    <div>
+      <h1>Dashboaaard</h1>
+      <CardUsers />
+    </div>
+  );
 }

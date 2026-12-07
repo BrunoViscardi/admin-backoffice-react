@@ -3,6 +3,7 @@ import Layout from "@/components/layout/AppLayout";
 import UsersList from "@/pages/Users/UsersList";
 import OrdersList from "./pages/Orders/OrdersList";
 import Commissions from "./pages/Commissions/Commissions";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 export const router = createBrowserRouter([
   {
@@ -10,7 +11,7 @@ export const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <h1>Dashboard</h1>,
+        element: <Dashboard />,
       },
       {
         path: "/users",

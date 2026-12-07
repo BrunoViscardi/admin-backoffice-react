@@ -63,7 +63,11 @@ export const columns = columnHelper.columns([
           <HoverCardTrigger
             delay={10}
             closeDelay={100}
-            render={<Button variant="link">{orderId}</Button>}
+            render={
+              <Button variant="link" className="h-5 px-0">
+                {orderId}
+              </Button>
+            }
           />
           <HoverCardContent side="bottom" align="start" className="w-full">
             <Button variant="link">

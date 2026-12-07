@@ -48,17 +48,27 @@ export function DataTable<TData extends RowData>({
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     [],
   );
+  const [rowSelection, setRowSelection] = React.useState({});
   const table = useTable({
     features,
     data,
     columns,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
+    onRowSelectionChange: setRowSelection,
     state: {
       sorting,
       columnFilters,
+      rowSelection,
     },
   });
+  const selectedCommissionTotal = table
+    .getSelectedRowModel()
+    .rows.reduce((total, row) => total + Number(row.getValue("amount")), 0);
+  const formattedSelectedCommissionTotal = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(selectedCommissionTotal);
 
   return (
     <div className="w-full flex flex-col items-center py-4 ">
@@ -67,16 +77,24 @@ export function DataTable<TData extends RowData>({
         style={{ width: table.getTotalSize() }}
       >
         <div className="flex w-full items-center justify-between gap-4">
-          <Input
-            placeholder="Nome do vendedor..."
-            value={
-              (table.getColumn("sellerName")?.getFilterValue() as string) ?? ""
-            }
-            onChange={(event) =>
-              table.getColumn("sellerName")?.setFilterValue(event.target.value)
-            }
-            className="max-w-sm"
-          />
+          <div className="flex min-w-0 items-center gap-4">
+            <Input
+              placeholder="Nome do vendedor..."
+              value={
+                (table.getColumn("sellerName")?.getFilterValue() as string) ??
+                ""
+              }
+              onChange={(event) =>
+                table
+                  .getColumn("sellerName")
+                  ?.setFilterValue(event.target.value)
+              }
+              className="max-w-sm w-80"
+            />
+            <div className="whitespace-nowrap text-sm font-medium">
+              Total selecionado: {formattedSelectedCommissionTotal}
+            </div>
+          </div>
           <Select
             value={
               (table.getColumn("status")?.getFilterValue() as string) || null

@@ -2,6 +2,8 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { type Commission } from "@/types/commission";
 
 import { type DataTableFeatures } from "@/pages/Users/table/data-table-features";
+import OrderDetails from "@/pages/Orders/components/OrderDetails";
+import { useState } from "react";
 
 import {
   ArrowUpDown,
@@ -16,6 +18,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import { useData } from "@/hooks/useData";
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
@@ -56,25 +59,38 @@ export const columns = columnHelper.columns([
     header: "ID do Pedido",
     minSize: 60,
     cell: ({ row }) => {
+      const [detailsOpen, setDetailsOpen] = useState(false);
       const orderId = row.getValue<number>("orderId");
+      const { orders } = useData();
+      const order = orders.find((item) => item.id === orderId);
 
       return (
-        <HoverCard>
-          <HoverCardTrigger
-            delay={10}
-            closeDelay={100}
-            render={
-              <Button variant="link" className="h-5 px-0">
-                {orderId}
+        <>
+          <HoverCard>
+            <HoverCardTrigger
+              delay={10}
+              closeDelay={100}
+              render={
+                <Button variant="link" className="h-5 px-0">
+                  {orderId}
+                </Button>
+              }
+            />
+            <HoverCardContent side="bottom" align="start" className="w-full">
+              <Button variant="link" onClick={() => setDetailsOpen(true)}>
+                Ver pedido {orderId} <ArrowUpRightIcon data-icon="inline-end" />
               </Button>
-            }
-          />
-          <HoverCardContent side="bottom" align="start" className="w-full">
-            <Button variant="link">
-              Ver pedido {orderId} <ArrowUpRightIcon data-icon="inline-end" />
-            </Button>
-          </HoverCardContent>
-        </HoverCard>
+            </HoverCardContent>
+          </HoverCard>
+
+          {order && (
+            <OrderDetails
+              order={order}
+              open={detailsOpen}
+              onOpenChange={setDetailsOpen}
+            />
+          )}
+        </>
       );
     },
   }),

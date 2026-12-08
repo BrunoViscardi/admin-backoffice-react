@@ -1,4 +1,4 @@
-import CardCommissions from "./components/CardCommisions";
+import CardCommissions from "./components/CardCommissions";
 import CardOrders from "./components/CardOrders";
 import CardUsers from "./components/CardUsers";
 

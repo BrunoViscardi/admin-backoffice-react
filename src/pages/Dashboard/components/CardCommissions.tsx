@@ -20,26 +20,26 @@ export default function CardCommissions() {
     ? commissions.filter((commission) => commission.status === "paid")
     : [];
   const paidCommissionsCount = paidCommissions.length;
-  const totalpaidCommissions = paidCommissions.reduce(
-    (total, comission) => total + comission.amount,
+  const totalPaidCommissions = paidCommissions.reduce(
+    (total, commission) => total + commission.amount,
     0,
   );
-  const formattedTotalpaidCommissions = new Intl.NumberFormat("pt-BR", {
+  const formattedTotalPaidCommissions = new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL",
-  }).format(totalpaidCommissions);
+  }).format(totalPaidCommissions);
   return (
     <Card>
       <CardHeader>
         <CardDescription> Total de </CardDescription>
         <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-          {formattedTotalpaidCommissions}
+          {formattedTotalPaidCommissions}
         </CardTitle>
       </CardHeader>
       <CardContent>em {paidCommissionsCount} comissões pagas</CardContent>
       <CardFooter>
         <Button onClick={() => navigate("/commissions")}>
-          Ver todos as comissões <ArrowUpRightIcon data-icon="inline-end" />
+          Ver todas as comissões <ArrowUpRightIcon data-icon="inline-end" />
         </Button>
       </CardFooter>
     </Card>

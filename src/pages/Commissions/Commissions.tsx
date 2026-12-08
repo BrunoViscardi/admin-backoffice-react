@@ -1,4 +1,4 @@
-import { columns } from "./table/ComissionsColumns";
+import { columns } from "./table/CommissionsColumns";
 import { DataTable } from "./table/commissions-data-table";
 import { useData } from "@/hooks/useData";
 

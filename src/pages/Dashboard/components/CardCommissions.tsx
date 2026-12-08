@@ -29,15 +29,15 @@ export default function CardCommissions() {
     currency: "BRL",
   }).format(totalPaidCommissions);
   return (
-    <Card>
+    <Card className="min-h-0 flex-1">
       <CardHeader>
         <CardDescription> Total de </CardDescription>
-        <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+        <CardTitle className="text-center text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
           {formattedTotalPaidCommissions}
         </CardTitle>
       </CardHeader>
       <CardContent>em {paidCommissionsCount} comissões pagas</CardContent>
-      <CardFooter>
+      <CardFooter className="mt-auto justify-center">
         <Button onClick={() => navigate("/commissions")}>
           Ver todas as comissões <ArrowUpRightIcon data-icon="inline-end" />
         </Button>

@@ -30,15 +30,15 @@ export default function CardOrders() {
   }).format(totalCompletedOrders);
 
   return (
-    <Card>
+    <Card className="min-h-0 flex-1">
       <CardHeader>
         <CardDescription> Total de </CardDescription>
-        <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+        <CardTitle className="text-center text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
           {formattedTotalCompletedOrders}
         </CardTitle>
       </CardHeader>
       <CardContent>em {completedOrdersCount} pedidos completados</CardContent>
-      <CardFooter>
+      <CardFooter className="mt-auto justify-center">
         <Button onClick={() => navigate("/orders")}>
           Ver todos os pedidos <ArrowUpRightIcon data-icon="inline-end" />
         </Button>

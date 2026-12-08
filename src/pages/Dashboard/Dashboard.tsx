@@ -1,3 +1,5 @@
+import CardCommissions from "./components/CardCommisions";
+import CardOrders from "./components/CardOrders";
 import CardUsers from "./components/CardUsers";
 
 export default function Dashboard() {
@@ -5,6 +7,8 @@ export default function Dashboard() {
     <div>
       <h1>Dashboaaard</h1>
       <CardUsers />
+      <CardOrders />
+      <CardCommissions />
     </div>
   );
 }

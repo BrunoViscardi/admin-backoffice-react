@@ -1,6 +1,5 @@
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -20,15 +19,28 @@ import { useNavigate } from "react-router-dom";
 import { useData } from "@/hooks/useData";
 
 import { ArrowUpRightIcon } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 
 export default function CardUsers() {
   const navigate = useNavigate();
   const { users } = useData();
-  const userCount = users ? users.length : 0;
-  const activeUsers = users
-    ? users.filter((user) => user.status === "active")
+  const registeredUsers = users
+    ? users.filter((user) => user.role === "user")
     : [];
-  const activeUserCount = activeUsers.length;
+  const registeredUserCount = registeredUsers.length;
+  const activeRegisteredUsers = registeredUsers.filter(
+    (user) => user.status === "active",
+  );
+  const activeSellers = users
+    ? users.filter(
+        (user) => user.role === "seller" && user.status === "active",
+      )
+    : [];
+  const activeAdmins = users
+    ? users.filter(
+        (user) => user.role === "admin" && user.status === "active",
+      )
+    : [];
 
   function getInitials(name: string): string {
     const words = name.trim().split(/\s+/).filter(Boolean);
@@ -38,30 +50,81 @@ export default function CardUsers() {
     return `${first?.[0] ?? ""}${last?.[0] ?? ""}`.toUpperCase();
   }
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Usuários</CardTitle>
-        <CardDescription>{userCount} usuários cadastrados</CardDescription>
-        <CardAction>Card Action</CardAction>
-      </CardHeader>
-      <CardContent>
-        <AvatarGroup className="gap-2 [&>*+*]:ml-0">
-          {activeUsers.slice(0, 3).map((user) => (
-            <Avatar size="lg" key={user.id}>
-              <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-              <AvatarBadge className="bg-green-600 dark:bg-green-800" />
-            </Avatar>
-          ))}
-          {activeUserCount > 3 && (
-            <AvatarGroupCount>+{activeUserCount - 3}</AvatarGroupCount>
-          )}
-        </AvatarGroup>
-      </CardContent>
-      <CardFooter>
-        <Button onClick={() => navigate("/users")}>
-          Ver todos os usuários <ArrowUpRightIcon data-icon="inline-end" />
-        </Button>
-      </CardFooter>
-    </Card>
+    <>
+      <Card>
+        <CardHeader>
+          <CardDescription> Usuários Cadastrados</CardDescription>
+          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+            {registeredUserCount}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <AvatarGroup className="gap-2 [&>*+*]:ml-0">
+            {activeRegisteredUsers.slice(0, 3).map((user) => (
+              <Avatar size="lg" key={user.id}>
+                <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+                <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+              </Avatar>
+            ))}
+            {activeRegisteredUsers.length > 3 && (
+              <AvatarGroupCount>
+                +{activeRegisteredUsers.length - 3}
+              </AvatarGroupCount>
+            )}
+          </AvatarGroup>
+
+          <Separator />
+
+          <div className="space-y-3">
+            <span className="font-medium">
+              Vendedores ativos ({activeSellers.length})
+            </span>
+            {activeSellers.length > 0 ? (
+              activeSellers.map((seller) => (
+                <div className="flex items-center gap-3" key={seller.id}>
+                  <Avatar size="lg">
+                    <AvatarFallback>{getInitials(seller.name)}</AvatarFallback>
+                    <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+                  </Avatar>
+                  <span>{seller.name}</span>
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Nenhum vendedor ativo.
+              </p>
+            )}
+          </div>
+
+          <Separator />
+
+          <div className="space-y-3">
+            <span className="font-medium">
+              Administradores ativos ({activeAdmins.length})
+            </span>
+            {activeAdmins.length > 0 ? (
+              activeAdmins.map((admin) => (
+                <div className="flex items-center gap-3" key={admin.id}>
+                  <Avatar size="lg">
+                    <AvatarFallback>{getInitials(admin.name)}</AvatarFallback>
+                    <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+                  </Avatar>
+                  <span>{admin.name}</span>
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Nenhum administrador ativo.
+              </p>
+            )}
+          </div>
+        </CardContent>
+        <CardFooter>
+          <Button onClick={() => navigate("/users")}>
+            Ver todos os usuários <ArrowUpRightIcon data-icon="inline-end" />
+          </Button>
+        </CardFooter>
+      </Card>
+    </>
   );
 }

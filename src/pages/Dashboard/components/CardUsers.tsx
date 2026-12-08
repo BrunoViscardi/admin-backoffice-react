@@ -13,6 +13,12 @@ import {
   AvatarGroupCount,
   AvatarBadge,
 } from "@/components/ui/avatar";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
@@ -32,14 +38,10 @@ export default function CardUsers() {
     (user) => user.status === "active",
   );
   const activeSellers = users
-    ? users.filter(
-        (user) => user.role === "seller" && user.status === "active",
-      )
+    ? users.filter((user) => user.role === "seller" && user.status === "active")
     : [];
   const activeAdmins = users
-    ? users.filter(
-        (user) => user.role === "admin" && user.status === "active",
-      )
+    ? users.filter((user) => user.role === "admin" && user.status === "active")
     : [];
 
   function getInitials(name: string): string {
@@ -73,51 +75,57 @@ export default function CardUsers() {
             )}
           </AvatarGroup>
 
-          <Separator />
+          <Accordion>
+            <AccordionItem value="item-1">
+              <AccordionTrigger>
+                Vendedores ativos ({activeSellers.length})
+              </AccordionTrigger>
+              <AccordionContent className={"space-y-1"}>
+                {activeSellers.length > 0 ? (
+                  activeSellers.map((seller) => (
+                    <div className="flex items-center gap-3" key={seller.id}>
+                      <Avatar size="lg">
+                        <AvatarFallback>
+                          {getInitials(seller.name)}
+                        </AvatarFallback>
+                        <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+                      </Avatar>
+                      <span>{seller.name}</span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Nenhum vendedor ativo.
+                  </p>
+                )}
+              </AccordionContent>
+            </AccordionItem>
 
-          <div className="space-y-3">
-            <span className="font-medium">
-              Vendedores ativos ({activeSellers.length})
-            </span>
-            {activeSellers.length > 0 ? (
-              activeSellers.map((seller) => (
-                <div className="flex items-center gap-3" key={seller.id}>
-                  <Avatar size="lg">
-                    <AvatarFallback>{getInitials(seller.name)}</AvatarFallback>
-                    <AvatarBadge className="bg-green-600 dark:bg-green-800" />
-                  </Avatar>
-                  <span>{seller.name}</span>
-                </div>
-              ))
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Nenhum vendedor ativo.
-              </p>
-            )}
-          </div>
-
-          <Separator />
-
-          <div className="space-y-3">
-            <span className="font-medium">
-              Administradores ativos ({activeAdmins.length})
-            </span>
-            {activeAdmins.length > 0 ? (
-              activeAdmins.map((admin) => (
-                <div className="flex items-center gap-3" key={admin.id}>
-                  <Avatar size="lg">
-                    <AvatarFallback>{getInitials(admin.name)}</AvatarFallback>
-                    <AvatarBadge className="bg-green-600 dark:bg-green-800" />
-                  </Avatar>
-                  <span>{admin.name}</span>
-                </div>
-              ))
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Nenhum administrador ativo.
-              </p>
-            )}
-          </div>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>
+                Administradores ativos ({activeAdmins.length})
+              </AccordionTrigger>
+              <AccordionContent className={"space-y-1"}>
+                {activeAdmins.length > 0 ? (
+                  activeAdmins.map((admin) => (
+                    <div className="flex items-center gap-3" key={admin.id}>
+                      <Avatar size="lg">
+                        <AvatarFallback>
+                          {getInitials(admin.name)}
+                        </AvatarFallback>
+                        <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+                      </Avatar>
+                      <span>{admin.name}</span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Nenhum administrador ativo.
+                  </p>
+                )}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </CardContent>
         <CardFooter>
           <Button onClick={() => navigate("/users")}>

@@ -19,13 +19,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
 import { useData } from "@/hooks/useData";
 
 import { ArrowUpRightIcon } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
 
 export default function CardUsers() {
   const navigate = useNavigate();
@@ -53,15 +54,15 @@ export default function CardUsers() {
   }
   return (
     <>
-      <Card>
+      <Card className="h-full">
         <CardHeader>
-          <CardDescription> Usuários Cadastrados</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
             {registeredUserCount}
           </CardTitle>
+          <CardDescription> Usuários cadastrados</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <AvatarGroup className="gap-2 [&>*+*]:ml-0">
+          <AvatarGroup className="justify-center gap-2 [&>*+*]:ml-0">
             {activeRegisteredUsers.slice(0, 3).map((user) => (
               <Avatar size="lg" key={user.id}>
                 <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
@@ -75,29 +76,36 @@ export default function CardUsers() {
             )}
           </AvatarGroup>
 
-          <Accordion>
+          <Accordion defaultValue={["item-1"]}>
             <AccordionItem value="item-1">
               <AccordionTrigger>
                 Vendedores ativos ({activeSellers.length})
               </AccordionTrigger>
-              <AccordionContent className={"space-y-1"}>
-                {activeSellers.length > 0 ? (
-                  activeSellers.map((seller) => (
-                    <div className="flex items-center gap-3" key={seller.id}>
-                      <Avatar size="lg">
-                        <AvatarFallback>
-                          {getInitials(seller.name)}
-                        </AvatarFallback>
-                        <AvatarBadge className="bg-green-600 dark:bg-green-800" />
-                      </Avatar>
-                      <span>{seller.name}</span>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Nenhum vendedor ativo.
-                  </p>
-                )}
+              <AccordionContent>
+                <ScrollArea className="h-24 w-full">
+                  <div className="space-y-1">
+                    {activeSellers.length > 0 ? (
+                      activeSellers.map((seller) => (
+                        <div
+                          className="flex items-center gap-3"
+                          key={seller.id}
+                        >
+                          <Avatar size="lg">
+                            <AvatarFallback>
+                              {getInitials(seller.name)}
+                            </AvatarFallback>
+                            <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+                          </Avatar>
+                          <span>{seller.name}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-sm text-muted-foreground">
+                        Nenhum vendedor ativo.
+                      </p>
+                    )}
+                  </div>
+                </ScrollArea>
               </AccordionContent>
             </AccordionItem>
 
@@ -105,29 +113,33 @@ export default function CardUsers() {
               <AccordionTrigger>
                 Administradores ativos ({activeAdmins.length})
               </AccordionTrigger>
-              <AccordionContent className={"space-y-1"}>
-                {activeAdmins.length > 0 ? (
-                  activeAdmins.map((admin) => (
-                    <div className="flex items-center gap-3" key={admin.id}>
-                      <Avatar size="lg">
-                        <AvatarFallback>
-                          {getInitials(admin.name)}
-                        </AvatarFallback>
-                        <AvatarBadge className="bg-green-600 dark:bg-green-800" />
-                      </Avatar>
-                      <span>{admin.name}</span>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Nenhum administrador ativo.
-                  </p>
-                )}
+              <AccordionContent>
+                <ScrollArea className="h-24 w-full">
+                  <div className="space-y-1">
+                    {activeAdmins.length > 0 ? (
+                      activeAdmins.map((admin) => (
+                        <div className="flex items-center gap-3" key={admin.id}>
+                          <Avatar size="lg">
+                            <AvatarFallback>
+                              {getInitials(admin.name)}
+                            </AvatarFallback>
+                            <AvatarBadge className="bg-green-600 dark:bg-green-800" />
+                          </Avatar>
+                          <span>{admin.name}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-sm text-muted-foreground">
+                        Nenhum administrador ativo.
+                      </p>
+                    )}
+                  </div>
+                </ScrollArea>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
         </CardContent>
-        <CardFooter>
+        <CardFooter className="mt-auto justify-center">
           <Button onClick={() => navigate("/users")}>
             Ver todos os usuários <ArrowUpRightIcon data-icon="inline-end" />
           </Button>

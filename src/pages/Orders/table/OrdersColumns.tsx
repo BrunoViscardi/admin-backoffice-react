@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { type Order } from "@/types/order";
 
-import { type DataTableFeatures } from "@/pages/Users/table/data-table-features";
+import { type DataTableFeatures } from "@/components/shared/table/DataTableFeatures";
 
 import {
   ArrowUpDown,

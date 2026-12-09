@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { type DataTableFeatures } from "./data-table-features";
+import { type DataTableFeatures } from "./DataTableFeatures";
 
 interface DataTablePaginationProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData>;

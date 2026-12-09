@@ -27,8 +27,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { features, type DataTableFeatures } from "./data-table-features";
-import { DataTablePagination } from "./DataTablePagination";
+import {
+  features,
+  type DataTableFeatures,
+} from "../../../components/shared/table/DataTableFeatures";
+import { DataTablePagination } from "../../../components/shared/table/DataTablePagination";
 import { Input } from "@/components/ui/input";
 
 interface DataTableProps<TData extends RowData> {

@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { type Commission } from "@/types/commission";
 
-import { type DataTableFeatures } from "@/pages/Users/table/data-table-features";
+import { type DataTableFeatures } from "@/components/shared/table/DataTableFeatures";
 import OrderDetails from "@/pages/Orders/components/OrderDetails";
 import { useState } from "react";
 

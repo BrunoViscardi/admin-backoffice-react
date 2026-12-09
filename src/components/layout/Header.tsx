@@ -1,4 +1,4 @@
-import { ThemeToggle } from "./ThemeToggle";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function Header() {

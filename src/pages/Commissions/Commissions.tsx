@@ -1,5 +1,5 @@
 import { columns } from "./table/CommissionsColumns";
-import { DataTable } from "./table/commissions-data-table";
+import { DataTable } from "./table/CommissionsDataTable";
 import { useData } from "@/hooks/useData";
 
 export default function CommissionsList() {

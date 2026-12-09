@@ -3,7 +3,7 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { type User } from "@/types/user";
 
-import { type DataTableFeatures } from "./data-table-features";
+import { type DataTableFeatures } from "../../../components/shared/table/DataTableFeatures";
 
 import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";

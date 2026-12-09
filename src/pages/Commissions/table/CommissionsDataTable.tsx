@@ -30,8 +30,8 @@ import {
 import {
   features,
   type DataTableFeatures,
-} from "@/pages/Users/table/data-table-features";
-import { DataTablePagination } from "@/pages/Users/table/DataTablePagination";
+} from "@/components/shared/table/DataTableFeatures";
+import { DataTablePagination } from "@/components/shared/table/DataTablePagination";
 import { CircleCheckBig, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 

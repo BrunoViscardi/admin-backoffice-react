@@ -1,5 +1,5 @@
 import { columns } from "./table/OrdersColumns";
-import { DataTable } from "./table/order-data-table";
+import { DataTable } from "./table/OrderDataTable";
 import { useData } from "@/hooks/useData";
 
 export default function OrdersList() {

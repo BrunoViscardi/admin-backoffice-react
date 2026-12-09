@@ -57,7 +57,9 @@ export const columns = columnHelper.columns([
       const status = row.getValue("status");
 
       return status === "active" ? (
-        <Badge variant="outline">active</Badge>
+        <Badge className="bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300">
+          active
+        </Badge>
       ) : (
         <Badge variant="secondary">inactive</Badge>
       );

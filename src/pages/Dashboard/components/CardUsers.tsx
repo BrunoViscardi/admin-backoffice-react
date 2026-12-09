@@ -20,13 +20,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ScrollArea } from "@/components/ui/scroll-area";
-
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
-
-import { useData } from "@/hooks/useData";
 
 import { ArrowUpRightIcon } from "lucide-react";
+
+import { getInitials } from "@/utils/getInicials";
+import { useNavigate } from "react-router-dom";
+import { useData } from "@/hooks/useData";
 
 export default function CardUsers() {
   const navigate = useNavigate();
@@ -45,13 +45,6 @@ export default function CardUsers() {
     ? users.filter((user) => user.role === "admin" && user.status === "active")
     : [];
 
-  function getInitials(name: string): string {
-    const words = name.trim().split(/\s+/).filter(Boolean);
-    const first = words[0];
-    const last = words.length > 1 ? words[words.length - 1] : undefined;
-
-    return `${first?.[0] ?? ""}${last?.[0] ?? ""}`.toUpperCase();
-  }
   return (
     <>
       <Card className="h-full w-full max-w-[320px]">

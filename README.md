@@ -65,92 +65,81 @@ Os dados são inicialmente disponibilizados em arquivos JSON locais e carregados
 ```text
 backoffice-react/
 ├── public/
-│   └── data/
-│       ├── commissions.json
-│       ├── orderItems.json
-│       ├── orders.json
-│       └── users.json
+│   └── data/                          # Arquivos JSON utilizados como fonte inicial de dados
+│       ├── commissions.json          
+│       ├── orderItems.json            
+│       ├── orders.json               
+│       └── users.json                
 ├── src/
-│   ├── assets/
 │   ├── components/
-│   │   ├── layout/
-│   │   │   ├── AppLayout.tsx
-│   │   │   ├── Header.tsx
-│   │   │   └── Sidebar.tsx
-│   │   ├── shared/
-│   │   │   ├── table/
-│   │   │   │   ├── DataTableFeatures.ts
-│   │   │   │   └── DataTablePagination.tsx
-│   │   │   └── ThemeToggle.tsx
-│   │   └── ui/
-│   │       ├── accordion.tsx
-│   │       ├── avatar.tsx
-│   │       ├── ...
+│   │   ├── layout/                    # Componentes estruturais e de navegação
+│   │   │   ├── AppLayout.tsx          # Layout principal que organiza a estrutura das páginas
+│   │   │   ├── Header.tsx             # Cabeçalho da aplicação
+│   │   │   └── Sidebar.tsx            # Menu lateral de navegação
+│   │   ├── shared/                    # Componentes reutilizáveis entre diferentes páginas
+│   │   │   ├── table/                 # Componentes compartilhados pelas tabelas
+│   │   │   │   ├── DataTableFeatures.ts # Recursos de busca e filtragem das tabelas
+│   │   │   │   └── DataTablePagination.tsx # Controles de paginação das tabelas
+│   │   │   └── ThemeToggle.tsx        # Controle de alternância entre temas claro e escuro
+│   │   └── ui/                        # Componentes de interface da biblioteca shadcn/ui
+│   │       ├── accordion.tsx          
+│   │       ├── avatar.tsx             
+│   │       ├── ...                    
 │   ├── contexts/
-│   │   ├── DataContext.tsx
-│   │   ├── DataProvider.tsx
-│   │   └── ThemeProvider.tsx
+│   │   ├── DataContext.tsx            # Definição e tipagem do contexto global de dados
+│   │   ├── DataProvider.tsx           # Gerenciamento dos estados, atualizações e persistência dos dados
+│   │   └── ThemeProvider.tsx          # Gerenciamento do tema visual da aplicação
 │   ├── hooks/
-│   │   ├── useData.ts
-│   │   └── useMobile.ts
+│   │   ├── useData.ts                 # Hook personalizado para acessar o contexto de dados
+│   │   └── useMobile.ts               # Hook para identificar condições de visualização mobile
 │   ├── pages/
-│   │   ├── Commissions/
+│   │   ├── Commissions/               
 │   │   │   ├── table/
-│   │   │   │   ├── CommissionsColumns.tsx
-│   │   │   │   └── CommissionsDataTable.tsx
-│   │   │   └── Commissions.tsx
-│   │   ├── Dashboard/
+│   │   │   │   ├── CommissionsColumns.tsx # Definição das colunas e renderização dos dados da tabela
+│   │   │   │   └── CommissionsDataTable.tsx # Tabela de comissões e seus recursos de interação
+│   │   │   └── Commissions.tsx        # Página principal de comissões
+│   │   ├── Dashboard/                
 │   │   │   ├── components/
-│   │   │   │   ├── CardCommissions.tsx
-│   │   │   │   ├── CardOrders.tsx
-│   │   │   │   └── CardUsers.tsx
-│   │   │   └── Dashboard.tsx
-│   │   ├── Orders/
+│   │   │   │   ├── CardCommissions.tsx # Indicadores e totalizadores de comissões
+│   │   │   │   ├── CardOrders.tsx      # Indicadores relacionados aos pedidos
+│   │   │   │   └── CardUsers.tsx       # Indicadores relacionados aos usuários
+│   │   │   └── Dashboard.tsx          # Página principal do dashboard com indicadores administrativos
+│   │   ├── Orders/                    
 │   │   │   ├── components/
-│   │   │   │   ├── OrderDetails.tsx
-│   │   │   │   └── OrdersActionsCell.tsx
+│   │   │   │   ├── OrderDetails.tsx    # Exibição detalhada das informações de um pedido
+│   │   │   │   └── OrdersActionsCell.tsx # Ações disponíveis para cada pedido na tabela
 │   │   │   ├── table/
-│   │   │   │   ├── OrderDataTable.tsx
-│   │   │   │   └── OrdersColumns.tsx
-│   │   │   └── OrdersList.tsx
-│   │   └── Users/
+│   │   │   │   ├── OrderDataTable.tsx # Tabela de pedidos e seus recursos de interação
+│   │   │   │   └── OrdersColumns.tsx  # Definição das colunas e renderização dos dados da tabela
+│   │   │   └── OrdersList.tsx         # Página principal de listagem de pedidos
+│   │   └── Users/                     
 │   │       ├── components/
-│   │       │   ├── UserActionsCell.tsx
-│   │       │   ├── UserDetails.tsx
-│   │       │   └── UserStatusAction.tsx
+│   │       │   ├── UserActionsCell.tsx # Ações disponíveis para cada usuário na tabela
+│   │       │   ├── UserDetails.tsx     # Exibição detalhada das informações de um usuário
+│   │       │   └── UserStatusAction.tsx # Ação para alternar o status do usuário
 │   │       ├── table/
-│   │       │   ├── UserDataTable.tsx
-│   │       │   └── UsersColumns.tsx
-│   │       └── UsersList.tsx
-│   ├── services/
-│   │   ├── commissionService.ts
-│   │   ├── orderService.ts
-│   │   └── userService.ts
-│   ├── types/
-│   │   ├── commission.ts
-│   │   ├── index.ts
-│   │   ├── order.ts
-│   │   └── user.ts
-│   ├── utils/
-│   │   ├── formatCurrency.ts
-│   │   ├── formatDate.ts
-│   │   └── getInicials.ts
-│   ├── App.css
-│   ├── App.tsx
-│   ├── index.css
-│   ├── main.tsx
-│   └── router.tsx
-├── .gitignore
-├── .oxlintrc.json
-├── components.json
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── tsconfig.app.json
-├── tsconfig.json
-├── tsconfig.node.json
-└── vite.config.ts
+│   │       │   ├── UserDataTable.tsx  # Tabela de usuários e seus recursos de interação
+│   │       │   └── UsersColumns.tsx   # Definição das colunas e renderização dos dados da tabela
+│   │       └── UsersList.tsx          # Página principal de listagem de usuários
+│   ├── services/                      # Camada responsável pelo carregamento dos dados
+│   │   ├── commissionService.ts       
+│   │   ├── orderService.ts           
+│   │   └── userService.ts             
+│   ├── types/                         # Definições e contratos de tipagem da aplicação
+│   │   ├── commission.ts              
+│   │   ├── index.ts                   # Exportação centralizada dos tipos
+│   │   ├── order.ts                   
+│   │   └── user.ts                    
+│   ├── utils/                         # Funções utilitárias compartilhadas
+│   │   ├── formatCurrency.ts          # Formatação de valores monetários
+│   │   ├── formatDate.ts              # Formatação de datas
+│   │   └── getInicials.ts              # Extração das iniciais de nomes
+│   ├── App.tsx                        # Componente raiz da aplicação
+│   ├── index.css                      # Estilos globais e configurações do Tailwind CSS
+│   ├── main.tsx                       # Ponto de entrada da aplicação React
+│   └── router.tsx                     # Definição das rotas e navegação da aplicação
+├── ...                                # Arquivos de configuração
+
 ```
 
 ## 🦴 Estrutura dos dados

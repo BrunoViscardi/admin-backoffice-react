@@ -1,6 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { type Order } from "@/types/order";
 import { formatCurrency } from "@/utils/formatCurrency";
+import { formatDate } from "@/utils/formatDate";
 
 import { type DataTableFeatures } from "@/components/shared/table/DataTableFeatures";
 
@@ -116,11 +117,11 @@ export const columns = columnHelper.columns([
     },
     minSize: 140,
     cell: ({ row }) => {
-      const formattedDate = new Intl.DateTimeFormat("pt-BR").format(
-        new Date(row.original.date),
+      return (
+        <div className="text-left font-medium">
+          {formatDate(row.original.date)}
+        </div>
       );
-
-      return <div className="text-left font-medium">{formattedDate}</div>;
     },
   }),
   columnHelper.display({

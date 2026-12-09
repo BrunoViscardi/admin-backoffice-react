@@ -39,6 +39,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatCurrency } from "@/utils/formatCurrency";
+import { formatDate } from "@/utils/formatDate";
 
 const formSchema = z.object({
   status: z.enum(["completed", "processing", "pending", "cancelled"]),
@@ -114,10 +115,7 @@ export default function OrderDetails({
           <SheetTitle>Detalhes do pedido</SheetTitle>
           <SheetDescription className="flex flex-col gap-1">
             <span>ID: {order.id} </span>
-            <span>
-              {" "}
-              Data: {new Date(order.date).toLocaleDateString("pt-BR")}
-            </span>
+            <span>Data: {formatDate(order.date)}</span>
           </SheetDescription>
         </SheetHeader>
         <ScrollArea className="h-[calc(100vh-7.5rem)]">

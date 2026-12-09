@@ -10,7 +10,7 @@ export default function UsersList() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight pt-8">
+      <h1 className="text-2xl font-bold tracking-tight">
         Usuários Cadastrados
       </h1>
       <h2 className="text-lg text-muted-foreground">

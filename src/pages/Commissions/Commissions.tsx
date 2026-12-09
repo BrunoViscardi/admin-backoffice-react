@@ -26,7 +26,7 @@ export default function CommissionsList() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight pt-8">Comissões</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Comissões</h1>
       <h2 className="text-lg text-muted-foreground">
         Lista de comissões dos vendedores.
       </h2>

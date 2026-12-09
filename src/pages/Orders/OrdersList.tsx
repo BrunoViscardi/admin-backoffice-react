@@ -17,7 +17,7 @@ export default function OrdersList() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold tracking-tight pt-8">Pedidos</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Pedidos</h1>
       <h2 className="text-lg text-muted-foreground">
         Lista de pedidos cadastrados no sistema.
       </h2>

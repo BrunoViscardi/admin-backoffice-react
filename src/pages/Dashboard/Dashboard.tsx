@@ -6,7 +6,7 @@ import CardUsers from "./components/CardUsers";
 export default function Dashboard() {
   return (
     <div>
-      <header className="flex flex-col items-center justify-center gap-2 px-6 pt-16 pb-8 ">
+      <header className="flex flex-col items-center justify-center gap-2 px-6 py-8">
         <div className="flex items-center justify-center gap-2">
           <Stone className="size-[50px]" />
           <span className="font-bold text-[30px]">Backoffice</span>

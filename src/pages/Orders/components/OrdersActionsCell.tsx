@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRightIcon, MoreHorizontal } from "lucide-react";
-import type { Order } from "@/types/order";
+import type { Order } from "@/types";
 import { Button } from "@/components/ui/button";
 import OrderDetails from "./OrderDetails";
 

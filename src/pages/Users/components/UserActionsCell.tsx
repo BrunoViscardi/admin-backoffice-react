@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRightIcon, MoreHorizontal } from "lucide-react";
-import type { User } from "@/types/user";
+import type { User } from "@/types";
 import { Button } from "@/components/ui/button";
 import UserDetails from "./UserDetails";
 import UserStatusAction from "./UserStatusAction";

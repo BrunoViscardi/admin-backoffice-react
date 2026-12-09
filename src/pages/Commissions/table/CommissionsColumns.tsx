@@ -1,5 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table";
-import { type Commission } from "@/types/commission";
+import type { Commission } from "@/types";
 import { formatCurrency } from "@/utils/formatCurrency";
 
 import { type DataTableFeatures } from "@/components/shared/table/DataTableFeatures";

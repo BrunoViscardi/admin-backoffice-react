@@ -1,4 +1,4 @@
-import type { Commission } from '../types/commission';
+import type { Commission } from "@/types";
 
 export async function getCommissions() {
   const response = await fetch('data/commissions.json');

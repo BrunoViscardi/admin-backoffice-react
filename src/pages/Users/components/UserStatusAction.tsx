@@ -1,5 +1,5 @@
 import { useData } from "@/hooks/useData";
-import type { User } from "@/types/user";
+import type { User } from "@/types";
 import { Switch } from "@/components/ui/switch";
 
 export default function UserStatusAction({ user }: { user: User }) {

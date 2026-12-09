@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
-import type { User } from "@/types/user";
+import type { User } from "@/types";
 import { useData } from "@/hooks/useData";
 
 import { Button } from "@/components/ui/button";

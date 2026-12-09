@@ -1,5 +1,4 @@
-import type { Order } from '../types/order';
-import type { OrderItem } from '../types/order';
+import type { Order, OrderItem } from "@/types";
 
 export async function getOrders() {
   const response = await fetch('data/orders.json');

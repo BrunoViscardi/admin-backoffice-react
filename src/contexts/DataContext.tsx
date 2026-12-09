@@ -1,7 +1,5 @@
 import { createContext } from "react";
-import type { Order, OrderItem } from "../types/order";
-import type { User } from "../types/user";
-import type { Commission } from "../types/commission";
+import type { Order, OrderItem, User, Commission } from "@/types";
 
 export interface DataContextType {
   orders: Order[];

@@ -1,7 +1,7 @@
 "use Users";
 
 import { createColumnHelper } from "@tanstack/react-table";
-import { type User } from "@/types/user";
+import type { User } from "@/types";
 
 import { type DataTableFeatures } from "../../../components/shared/table/DataTableFeatures";
 

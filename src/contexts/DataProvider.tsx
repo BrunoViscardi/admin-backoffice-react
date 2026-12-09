@@ -1,7 +1,5 @@
 import { type PropsWithChildren, useEffect, useState } from "react";
-import type { Order, OrderItem } from "../types/order";
-import type { User } from "../types/user";
-import type { Commission } from "../types/commission";
+import type { Order, OrderItem, User, Commission } from "@/types";
 import { getUsers } from "../services/userService";
 import { getOrders, getOrderItems } from "../services/orderService";
 import { getCommissions } from "../services/commissionService";

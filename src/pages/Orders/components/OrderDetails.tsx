@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
 import { useData } from "@/hooks/useData";
-import type { Order } from "@/types/order";
+import type { Order } from "@/types";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

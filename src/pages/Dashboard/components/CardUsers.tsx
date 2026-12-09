@@ -54,7 +54,7 @@ export default function CardUsers() {
   }
   return (
     <>
-      <Card className="h-full">
+      <Card className="h-full w-full max-w-[320px]">
         <CardHeader>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
             {registeredUserCount}

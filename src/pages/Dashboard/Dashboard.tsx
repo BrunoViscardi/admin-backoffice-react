@@ -19,9 +19,9 @@ export default function Dashboard() {
         </span>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 px-80">
+      <div className="mx-auto grid w-full max-w-[688px] grid-cols-1 justify-items-center gap-4 px-4 lg:grid-cols-2">
         <CardUsers />
-        <div className="flex h-full flex-col gap-4">
+        <div className="flex h-full w-full max-w-[320px] flex-col gap-4">
           <CardOrders />
           <CardCommissions />
         </div>

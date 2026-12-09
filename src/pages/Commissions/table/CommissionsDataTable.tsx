@@ -32,6 +32,7 @@ import {
   type DataTableFeatures,
 } from "@/components/shared/table/DataTableFeatures";
 import { DataTablePagination } from "@/components/shared/table/DataTablePagination";
+import { formatCurrency } from "@/utils/formatCurrency";
 import { CircleCheckBig, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -65,10 +66,6 @@ export function DataTable<TData extends RowData>({
   const selectedCommissionTotal = table
     .getSelectedRowModel()
     .rows.reduce((total, row) => total + Number(row.getValue("amount")), 0);
-  const formattedSelectedCommissionTotal = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(selectedCommissionTotal);
 
   return (
     <div className="w-full flex flex-col items-center py-4 ">
@@ -92,7 +89,7 @@ export function DataTable<TData extends RowData>({
               className="max-w-sm w-80"
             />
             <div className="whitespace-nowrap text-sm font-medium">
-              Total selecionado: {formattedSelectedCommissionTotal}
+              Total selecionado: {formatCurrency(selectedCommissionTotal)}
             </div>
           </div>
           <Select

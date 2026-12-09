@@ -12,6 +12,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 import { useData } from "@/hooks/useData";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 export default function CardOrders() {
   const navigate = useNavigate();
@@ -24,17 +25,13 @@ export default function CardOrders() {
     (total, order) => total + order.total,
     0,
   );
-  const formattedTotalCompletedOrders = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(totalCompletedOrders);
 
   return (
     <Card className="min-h-0 flex-1">
       <CardHeader>
         <CardDescription> Total de </CardDescription>
         <CardTitle className="text-center text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-          {formattedTotalCompletedOrders}
+          {formatCurrency(totalCompletedOrders)}
         </CardTitle>
       </CardHeader>
       <CardContent>em {completedOrdersCount} pedidos completados</CardContent>

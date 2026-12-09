@@ -38,6 +38,7 @@ import {
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 const formSchema = z.object({
   status: z.enum(["completed", "processing", "pending", "cancelled"]),
@@ -72,11 +73,6 @@ export default function OrderDetails({
     (total, item) => total + item.quantity * item.unitPrice,
     0,
   );
-  const currencyFormatter = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -165,7 +161,7 @@ export default function OrderDetails({
                             <TableCell>{item.name}</TableCell>
                             <TableCell>{item.quantity}</TableCell>
                             <TableCell>
-                              {currencyFormatter.format(item.unitPrice)}
+                              {formatCurrency(item.unitPrice)}
                             </TableCell>
                           </TableRow>
                         ))}
@@ -174,7 +170,7 @@ export default function OrderDetails({
                         <TableRow>
                           <TableCell colSpan={2}>Total</TableCell>
                           <TableCell>
-                            {currencyFormatter.format(itemsTotal)}
+                            {formatCurrency(itemsTotal)}
                           </TableCell>
                         </TableRow>
                       </TableFooter>

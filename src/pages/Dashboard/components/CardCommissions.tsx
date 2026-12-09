@@ -12,6 +12,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 import { useData } from "@/hooks/useData";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 export default function CardCommissions() {
   const navigate = useNavigate();
@@ -24,16 +25,13 @@ export default function CardCommissions() {
     (total, commission) => total + commission.amount,
     0,
   );
-  const formattedTotalPaidCommissions = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(totalPaidCommissions);
+
   return (
     <Card className="min-h-0 flex-1">
       <CardHeader>
         <CardDescription> Total de </CardDescription>
         <CardTitle className="text-center text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-          {formattedTotalPaidCommissions}
+          {formatCurrency(totalPaidCommissions)}
         </CardTitle>
       </CardHeader>
       <CardContent>em {paidCommissionsCount} comissões pagas</CardContent>

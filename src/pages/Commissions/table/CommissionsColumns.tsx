@@ -1,5 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import { type Commission } from "@/types/commission";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 import { type DataTableFeatures } from "@/components/shared/table/DataTableFeatures";
 import OrderDetails from "@/pages/Orders/components/OrderDetails";
@@ -124,12 +125,10 @@ export const columns = columnHelper.columns([
     minSize: 100,
     cell: ({ row }) => {
       const total = parseFloat(row.getValue("amount"));
-      const formatted = new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-      }).format(total);
 
-      return <div className="text-left font-medium">{formatted}</div>;
+      return (
+        <div className="text-left font-medium">{formatCurrency(total)}</div>
+      );
     },
   }),
   columnHelper.accessor("status", {

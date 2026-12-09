@@ -1,17 +1,14 @@
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./Sidebar";
 import { Outlet } from "react-router-dom";
-import { ThemeToggle } from "./ThemeToggle";
+import Header from "./Header";
 
 export default function Layout() {
   return (
     <SidebarProvider>
       <AppSidebar />
       <main className="min-w-0 flex-1">
-        <div className="flex items-center justify-between p-4">
-          <SidebarTrigger />
-          <ThemeToggle />
-        </div>
+        <Header />
         <div className="mx-auto w-full max-w-7xl px-4">
           <Outlet />
         </div>
